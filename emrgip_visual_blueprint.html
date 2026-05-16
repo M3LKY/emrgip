@@ -1,0 +1,1517 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>EMRGIP Visual Enterprise Blueprint</title>
+  <style>
+    :root {
+      --bg: #f6f8fb;
+      --panel: #ffffff;
+      --ink: #102033;
+      --muted: #5e6b7a;
+      --line: #d9e1ea;
+      --accent: #184e77;
+      --accent2: #1d6f8a;
+      --warn: #8a5b00;
+      --risk: #8f1d1d;
+      --ok: #0d6a3b;
+      --shadow: 0 10px 30px rgba(16, 32, 51, .08);
+      --radius: 18px;
+      --radius-sm: 12px;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+      --sans: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background:
+        radial-gradient(circle at top right, rgba(24,78,119,.07), transparent 24%),
+        radial-gradient(circle at top left, rgba(29,111,138,.06), transparent 24%),
+        var(--bg);
+      color: var(--ink);
+      font-family: var(--sans);
+      line-height: 1.5;
+    }
+    a { color: inherit; }
+    .wrap { max-width: 1480px; margin: 0 auto; padding: 28px 22px 60px; }
+    .hero {
+      background: linear-gradient(180deg, rgba(255,255,255,.96), rgba(255,255,255,.92));
+      border: 1px solid var(--line);
+      border-radius: calc(var(--radius) + 6px);
+      box-shadow: var(--shadow);
+      padding: 26px;
+      position: sticky;
+      top: 12px;
+      z-index: 10;
+      backdrop-filter: blur(10px);
+    }
+    .hero-top {
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      align-items: flex-start;
+      flex-wrap: wrap;
+    }
+    h1 {
+      margin: 0 0 8px;
+      font-size: clamp(30px, 3.2vw, 48px);
+      line-height: 1.05;
+      letter-spacing: -0.03em;
+    }
+    .subtitle {
+      margin: 0;
+      color: var(--muted);
+      max-width: 1040px;
+      font-size: 15px;
+    }
+    .meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 16px;
+    }
+    .pill, .priority-pill, .chip, .status {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: #fff;
+      padding: 8px 12px;
+      font-size: 12px;
+      font-weight: 650;
+      letter-spacing: .01em;
+    }
+    .priority-pill {
+      background: #eef5fb;
+      border-color: #c8d9ea;
+      color: var(--accent);
+      height: fit-content;
+      white-space: nowrap;
+    }
+    .status {
+      font-family: var(--mono);
+      font-size: 11px;
+      padding: 6px 10px;
+    }
+    .status-must { background: #eef9f2; color: var(--ok); }
+    .status-high { background: #fff7e9; color: var(--warn); }
+    .status-optional { background: #f5f7fb; color: var(--muted); }
+    .toolbar {
+      margin-top: 16px;
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+    .toolbar input, .toolbar button {
+      border: 1px solid var(--line);
+      background: white;
+      border-radius: 12px;
+      padding: 11px 14px;
+      font: inherit;
+      color: var(--ink);
+    }
+    .toolbar input {
+      min-width: 280px;
+      flex: 1;
+    }
+    .toolbar button {
+      cursor: pointer;
+      font-weight: 650;
+    }
+    .toolbar button:hover { border-color: #b9c8d7; }
+    .layout {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 18px;
+      margin-top: 18px;
+    }
+    .section-card, .panel, .atlas-card, .summary-block, .arch-step {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+    .section-card { padding: 22px; }
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      align-items: start;
+      margin-bottom: 16px;
+      flex-wrap: wrap;
+    }
+    .eyebrow {
+      text-transform: uppercase;
+      letter-spacing: .14em;
+      color: var(--accent2);
+      font-size: 11px;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+    h2, h3, h4 { margin-top: 0; }
+    h2 {
+      margin-bottom: 8px;
+      font-size: 28px;
+      line-height: 1.1;
+      letter-spacing: -0.02em;
+    }
+    .lede {
+      color: var(--muted);
+      margin: 0;
+      max-width: 1160px;
+    }
+    .two-col {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+      margin-top: 14px;
+    }
+    .panel {
+      padding: 16px;
+      overflow: hidden;
+    }
+    .panel ul {
+      margin: 0;
+      padding-left: 18px;
+      color: var(--ink);
+    }
+    .panel li { margin-bottom: 8px; }
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .chip {
+      background: #f7fafc;
+      color: var(--ink);
+      font-weight: 600;
+    }
+    .diagram-render {
+      border: 1px solid var(--line);
+      border-radius: var(--radius-sm);
+      background: #fcfdff;
+      padding: 8px;
+      overflow-x: auto;
+      margin: 8px 0 12px;
+    }
+    details.code-block {
+      border: 1px solid var(--line);
+      border-radius: var(--radius-sm);
+      background: #fbfcfe;
+      margin-top: 10px;
+      overflow: hidden;
+    }
+    details.code-block > summary {
+      cursor: pointer;
+      font-weight: 700;
+      padding: 10px 12px;
+      background: #f2f6fb;
+    }
+    details.code-block pre {
+      margin: 0;
+      padding: 12px;
+      overflow: auto;
+      max-height: 360px;
+      font-size: 12px;
+      line-height: 1.45;
+      font-family: var(--mono);
+      color: #203345;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background: white;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      overflow: hidden;
+    }
+    th, td {
+      border-bottom: 1px solid var(--line);
+      padding: 12px 12px;
+      text-align: left;
+      vertical-align: top;
+      font-size: 14px;
+    }
+    th {
+      background: #f2f6fb;
+      color: #304355;
+      position: sticky;
+      top: 0;
+      z-index: 1;
+    }
+    tr:hover td { background: #fbfdff; }
+    .matrix-wrap, .atlas-grid, .summary-grid, .arch-grid {
+      display: grid;
+      gap: 14px;
+    }
+    .atlas-grid {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+    .summary-grid {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+    .arch-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .atlas-card {
+      padding: 16px;
+      position: relative;
+      min-height: 160px;
+    }
+    .atlas-tag {
+      width: 36px;
+      height: 36px;
+      border-radius: 12px;
+      display: grid;
+      place-items: center;
+      background: #eef5fb;
+      color: var(--accent);
+      font-weight: 800;
+      margin-bottom: 12px;
+    }
+    .small {
+      color: var(--muted);
+      font-size: 13px;
+    }
+    .summary-block {
+      padding: 16px;
+    }
+    .summary-block p { margin-bottom: 0; color: var(--muted); }
+    .arch-step {
+      display: flex;
+      gap: 14px;
+      padding: 16px;
+      align-items: flex-start;
+    }
+    .arch-num {
+      width: 34px;
+      height: 34px;
+      border-radius: 999px;
+      display: grid;
+      place-items: center;
+      background: #eef5fb;
+      color: var(--accent);
+      font-weight: 800;
+      flex: 0 0 auto;
+    }
+    .nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 18px;
+    }
+    .nav a {
+      text-decoration: none;
+      padding: 8px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: white;
+      font-size: 12px;
+      font-weight: 650;
+      color: var(--ink);
+    }
+    .nav a:hover { border-color: #bfd1e2; background: #f7fbff; }
+    .footer {
+      margin-top: 18px;
+      color: var(--muted);
+      font-size: 12px;
+      text-align: center;
+    }
+    @media (max-width: 1180px) {
+      .summary-grid, .atlas-grid, .arch-grid, .two-col { grid-template-columns: 1fr; }
+      .hero { position: static; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="hero">
+      <div class="hero-top">
+        <div>
+          <div class="eyebrow">Enterprise blueprint transformation</div>
+          <h1>EMRGIP Visual Enterprise Blueprint</h1>
+          <p class="subtitle">A regulator-ready, executive-readable, engineer-precise HTML atlas that converts the source document into diagrams, matrices, and layered information architecture instead of prose-heavy repetition.</p>
+        </div>
+        <div class="priority-pill">Target audience: CTO · CISO · Principal Engineers · Enterprise Architects · Audit · Risk</div>
+      </div>
+
+      <div class="meta">
+        <span class="pill">HTML + CSS + JS</span>
+        <span class="pill">Rendered Mermaid diagrams</span>
+        <span class="pill">PlantUML / Graphviz source appendices</span>
+        <span class="pill">Searchable / collapsible sections</span>
+        <span class="pill">Executive + engineering split</span>
+      </div>
+
+      <div class="toolbar">
+        <input id="filterInput" type="search" placeholder="Filter sections, diagrams, or architecture terms…" />
+        <button id="toggleAll">Toggle section details</button>
+      </div>
+
+      <nav class="nav">
+        <a href="#master-plan">Visualization Master Plan</a>
+        <a href="#coverage">Coverage Matrix</a>
+        <a href="#priority">Priority List</a>
+        <a href="#info-arch">Information Architecture</a>
+        <a href="#executive-layer">Executive Layer</a>
+        <a href="#atlas">System Atlas</a>
+        <a href="#architecture">Architecture</a>
+        <a href="#security">Security</a>
+        <a href="#data">Data</a>
+        <a href="#workflow">Workflow</a>
+        <a href="#ai">AI</a>
+        <a href="#devops">DevOps</a>
+      </nav>
+    </header>
+
+    <main class="layout">
+      <section class="section-card" id="master-plan">
+        <div class="section-head">
+          <div>
+            <div class="eyebrow">1. Visualization Master Plan</div>
+            <h2>Where text becomes visuals</h2>
+            <p class="lede">The source document spans BRD, PRD, SRS, TDD, SDD, ADRs, STRIDE threat modeling, RBAC, schemas, event streaming, AI governance, CI/CD, readiness, roadmap, and skills-gap analysis. The page below turns those dense parts into the smallest number of enterprise-grade visuals that still preserve the full control story.</p>
+          </div>
+        </div>
+        <div class="summary-grid">
+          <div class="summary-block"><h3>Why this platform matters</h3><p>EMRGIP turns model-risk evidence into a structural byproduct of engineering work, so regulators, audit, and model risk teams stop assembling evidence by hand.</p></div><div class="summary-block"><h3>Where the risk is</h3><p>The highest-risk surfaces are model promotion, audit integrity, Ollama exposure, and secrets handling; those deserve the strongest visual emphasis.</p></div><div class="summary-block"><h3>What executives see</h3><p>A one-page control map, a portfolio risk heatmap, a readiness status panel, and a release roadmap.</p></div><div class="summary-block"><h3>What engineers see</h3><p>Container topology, data schema, workflow states, async jobs, observability plumbing, and exact control points.</p></div>
+        </div>
+      </section>
+
+      <section class="section-card" id="coverage">
+        <div class="section-head">
+          <div>
+            <div class="eyebrow">2. Diagram Coverage Matrix</div>
+            <h2>What each major section should become</h2>
+            <p class="lede">Use this matrix as the work plan for refactoring the documentation into a visual blueprint. Every row says what dense text needs to become, which diagram family is best, and how to split the message for executives versus engineers.</p>
+          </div>
+        </div>
+        <div class="matrix-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Section</th>
+                <th>Text to convert</th>
+                <th>Best visual</th>
+                <th>Format</th>
+                <th>Priority</th>
+                <th>Executive view</th>
+                <th>Engineering view</th>
+              </tr>
+            </thead>
+            <tbody>
+              
+    <tr>
+      <td><strong>Architecture</strong></td>
+      <td>Dense module descriptions, deployment boxes, and async flow text</td>
+      <td>C4 context, C4 container, request-flow topology</td>
+      <td>Mermaid + PlantUML</td>
+      <td><span class="status status-must">Must</span></td>
+      <td>One-page system map with trust boundaries</td>
+      <td>Module-level and service-level decomposition</td>
+    </tr>
+    
+    <tr>
+      <td><strong>Security</strong></td>
+      <td>STRIDE table, RBAC matrix, vault/PKI/encryption prose</td>
+      <td>Security-zone map, threat atlas, RBAC graph</td>
+      <td>Mermaid + PlantUML</td>
+      <td><span class="status status-must">Must</span></td>
+      <td>Risk containment and control coverage</td>
+      <td>Policy rules, roles, secrets, and mitigations</td>
+    </tr>
+    
+    <tr>
+      <td><strong>Database &amp; Lineage</strong></td>
+      <td>Schema tables, constraints, graph lineage snippets</td>
+      <td>ERD, lineage DAG, audit-chain visualization</td>
+      <td>Mermaid + Graphviz</td>
+      <td><span class="status status-must">Must</span></td>
+      <td>What data exists and how it flows</td>
+      <td>Columns, keys, constraints, graph edges</td>
+    </tr>
+    
+    <tr>
+      <td><strong>Workflow</strong></td>
+      <td>Promotion rules, dual control text, remediation logic</td>
+      <td>Sequence diagram, state machine, swimlanes</td>
+      <td>Mermaid + BPMN</td>
+      <td><span class="status status-must">Must</span></td>
+      <td>How approvals and remediation happen</td>
+      <td>Transition rules and enforcement points</td>
+    </tr>
+    
+    <tr>
+      <td><strong>AI / Model Ops</strong></td>
+      <td>Judge model, SHAP, DiCE, drift monitoring, evidence generation</td>
+      <td>Inference pipeline, governance loop, monitoring lifecycle</td>
+      <td>Mermaid + PlantUML</td>
+      <td><span class="status status-must">Must</span></td>
+      <td>How AI is used without losing control</td>
+      <td>Scheduling, async jobs, output schemas</td>
+    </tr>
+    
+    <tr>
+      <td><strong>DevOps / Delivery</strong></td>
+      <td>CI/CD gates, runtime stack, HA, logging, DR, capacity</td>
+      <td>Pipeline flow, environment separation, HA map</td>
+      <td>Mermaid</td>
+      <td><span class="status status-high">High</span></td>
+      <td>Build and release safety</td>
+      <td>Checks, fail conditions, rollback paths</td>
+    </tr>
+    
+    <tr>
+      <td><strong>Roadmap / Readiness</strong></td>
+      <td>Release plan, go-live checklist, skills gaps, scaling triggers</td>
+      <td>Gantt, readiness matrix, dependency map</td>
+      <td>Mermaid</td>
+      <td><span class="status status-high">High</span></td>
+      <td>What comes next and what blocks release</td>
+      <td>Execution phases and operational gates</td>
+    </tr>
+    
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="section-card" id="priority">
+        <div class="section-head">
+          <div>
+            <div class="eyebrow">3. Prioritized Diagram Set</div>
+            <h2>Must-have, high-value, and optional visuals</h2>
+            <p class="lede">These are ordered for a Tier-1 banking audience. The top set should exist in the main narrative; the rest belong in a visual appendix or a drill-down tab.</p>
+          </div>
+        </div>
+        <div class="two-col">
+          <div class="panel">
+            <h3>Must-have diagrams</h3>
+            <ul><li>C4 context + container stack: One executive-facing system map and one engineer-facing deployment view.</li><li>Lifecycle sequence + approval swimlane: Shows dual control, state transitions, and audit emission.</li><li>Security zone / trust boundary map: Shows Z0–Z4, mTLS, Vault, Keycloak, and Ollama isolation.</li><li>ERD + lineage DAG: Shows model registry, approvals, audit chain, drift records, and provenance.</li><li>AI inference / governance loop: Shows judge model, SHAP, DiCE, drift, and evidence packaging.</li><li>CI/CD security gate pipeline: Shows pre-commit, SAST, DAST, signing, and release controls.</li></ul>
+          </div>
+          <div class="panel">
+            <h3>High-value diagrams</h3>
+            <ul><li><strong>Observability map:</strong> Prometheus, Grafana, Loki, Jaeger, SIEM, audit chain alerts.</li><li><strong>Data classification matrix:</strong> Class 1–5 sensitivity, encryption, and access rules.</li><li><strong>Role-to-permission graph:</strong> RBAC / SoD inheritance with model-scoped roles.</li><li><strong>HA / DR topology:</strong> PostgreSQL replica, Kafka, Vault Raft, backups, RTO/RPO.</li><li><strong>Roadmap Gantt:</strong> Release 1.0 through 3.0 with capacity triggers.</li><li><strong>Evidence package pipeline:</strong> Model records → lifecycle → drift → audit → PDF/ZIP.</li><li><strong>Threat atlas:</strong> STRIDE scenarios tied to each component and mitigation.</li><li><strong>Atlas index:</strong> A visual table of contents for executives, auditors, and engineers.</li></ul>
+          </div>
+        </div>
+        <div class="panel" style="margin-top:14px;">
+          <h3>Optional diagrams</h3>
+          <ul><li><strong>Sankey of evidence flow:</strong> Useful if the deck must show where governance evidence accumulates.</li><li><strong>Heatmap of model portfolio risk:</strong> Useful for CRO and Risk Committee packs.</li><li><strong>BPMN export appendix:</strong> Useful if a separate workflow team will implement process engines.</li><li><strong>Counterfactual explanation gallery:</strong> Useful for credit and ECOA reviewers.</li><li><strong>Lineage swimlanes by owner:</strong> Useful for large multi-team model estates.</li></ul>
+        </div>
+      </section>
+
+      <section class="section-card" id="info-arch">
+        <div class="section-head">
+          <div>
+            <div class="eyebrow">4. Documentation Information Architecture Redesign</div>
+            <h2>How the document should be re-layered</h2>
+            <p class="lede">This keeps technical precision intact while making the page scannable for both executives and delivery engineers.</p>
+          </div>
+        </div>
+        <div class="arch-grid">
+          
+    <div class="arch-step">
+      <div class="arch-num">1</div>
+      <div>
+        <h4>Top layer</h4>
+        <p><strong>Executive summary layer.</strong> Why this exists, what is risky, what is controlled, what is next.</p>
+      </div>
+    </div>
+    
+    <div class="arch-step">
+      <div class="arch-num">2</div>
+      <div>
+        <h4>Second layer</h4>
+        <p><strong>System atlas.</strong> Sections by domain: architecture, security, data, workflows, AI, DevOps, roadmap.</p>
+      </div>
+    </div>
+    
+    <div class="arch-step">
+      <div class="arch-num">3</div>
+      <div>
+        <h4>Third layer</h4>
+        <p><strong>Diagram appendix.</strong> Rendered diagrams with source definitions and export-ready code.</p>
+      </div>
+    </div>
+    
+    <div class="arch-step">
+      <div class="arch-num">4</div>
+      <div>
+        <h4>Fourth layer</h4>
+        <p><strong>Evidence appendix.</strong> ADRs, tables, schemas, controls, runbooks, and checklists.</p>
+      </div>
+    </div>
+    
+        </div>
+      </section>
+
+      <section class="section-card" id="executive-layer">
+        <div class="section-head">
+          <div>
+            <div class="eyebrow">5. Visual Executive Summary Layer</div>
+            <h2>What a CRO, CTO, or CISO should see first</h2>
+            <p class="lede">The executive layer should be a single-screen summary with four questions answered immediately: why now, where risk lives, what the platform does, and what is ready for release.</p>
+          </div>
+        </div>
+        <div class="summary-grid">
+          <div class="summary-block"><h3>Why now</h3><p>Regulatory urgency, audit workload, and model-risk evidence pressure justify the platform.</p></div>
+          <div class="summary-block"><h3>Where risk lives</h3><p>Promotion control, audit integrity, trust boundaries, secrets, and asynchronous AI services are the critical surfaces.</p></div>
+          <div class="summary-block"><h3>What the system is</h3><p>A governed model registry, workflow engine, audit chain, explainability service, drift monitor, and evidence generator.</p></div>
+          <div class="summary-block"><h3>What comes next</h3><p>Foundation, AI core, evidence/compliance, advanced governance, and enterprise scale releases with clear capacity triggers.</p></div>
+        </div>
+      </section>
+
+      <section class="section-card" id="atlas">
+        <div class="section-head">
+          <div>
+            <div class="eyebrow">6. System Atlas</div>
+            <h2>How to organize all visuals</h2>
+            <p class="lede">Use an atlas instead of a long linear document. Each visual family gets a named page, a stable legend, and a cross-reference to the source section.</p>
+          </div>
+        </div>
+        <div class="atlas-grid">
+          
+        <div class="atlas-card searchable">
+          <div class="atlas-tag">1</div>
+          <h3>Governance spine</h3>
+          <p>Executive summary layer</p>
+          <div class="small">A one-screen summary of why EMRGIP exists and what controls it strengthens.</div>
+        </div>
+        
+        <div class="atlas-card searchable">
+          <div class="atlas-tag">2</div>
+          <h3>System atlas</h3>
+          <p>Visual table of contents</p>
+          <div class="small">A structured index across architecture, security, data, workflows, AI, DevOps, and readiness.</div>
+        </div>
+        
+        <div class="atlas-card searchable">
+          <div class="atlas-tag">3</div>
+          <h3>Diagram appendix</h3>
+          <p>Rendered plus source</p>
+          <div class="small">Each major section pairs rendered Mermaid views with export-ready source definitions.</div>
+        </div>
+        
+        <div class="atlas-card searchable">
+          <div class="atlas-tag">4</div>
+          <h3>Evidence appendix</h3>
+          <p>Regulatory support</p>
+          <div class="small">ADRs, schemas, API references, threat summaries, and runbooks remain available but de-emphasized.</div>
+        </div>
+        
+        <div class="atlas-card searchable">
+          <div class="atlas-tag">5</div>
+          <h3>Control atlas</h3>
+          <p>Trust boundaries and RBAC</p>
+          <div class="small">Zone boundaries, secrets, encryption, and SoD are surfaced together.</div>
+        </div>
+        
+        <div class="atlas-card searchable">
+          <div class="atlas-tag">6</div>
+          <h3>Model atlas</h3>
+          <p>Registry to lineage</p>
+          <div class="small">Shows model registry, versions, drift, explainability, and judge assessment relationships.</div>
+        </div>
+        
+        <div class="atlas-card searchable">
+          <div class="atlas-tag">7</div>
+          <h3>Delivery atlas</h3>
+          <p>Build, test, release, recover</p>
+          <div class="small">CI/CD, observability, HA, DR, and readiness are linked as one delivery chain.</div>
+        </div>
+        
+        <div class="atlas-card searchable">
+          <div class="atlas-tag">8</div>
+          <h3>Appendix atlas</h3>
+          <p>Deep technical evidence</p>
+          <div class="small">Keep raw tables and DDL in collapsible sections for auditors and implementers.</div>
+        </div>
+        
+        </div>
+      </section>
+
+      
+    <article class="section-card searchable" id="architecture">
+      <div class="section-head">
+        <div>
+          <div class="eyebrow">Major section playbook</div>
+          <h2>Architecture Blueprint</h2>
+          <p class="lede">Convert the modular-monolith narrative, service extraction path, and request flows into a C4-style enterprise map.</p>
+        </div>
+        <div class="priority-pill">Priority: Must-Have</div>
+      </div>
+
+      <div class="two-col">
+        <div class="panel">
+          <h3>1. Visualization Opportunities</h3>
+          <ul><li>Turn the monolith-vs-services rationale into a layered architecture map.</li><li>Show browser, portal, API, AI services, Kafka, PostgreSQL, Redis, Vault, and Keycloak on one page.</li><li>Split synchronous request paths from asynchronous evidence and monitoring flows.</li></ul>
+        </div>
+        <div class="panel">
+          <h3>2. Recommended Diagram Types</h3>
+          <div class="chips"><span class="chip">C4 context diagram</span><span class="chip">C4 container diagram</span><span class="chip">request flow sequence diagram</span><span class="chip">service interaction topology</span><span class="chip">async event map</span></div>
+        </div>
+      </div>
+
+      <div class="two-col">
+        <div class="panel">
+          <h3>3. Generated Diagram Definitions</h3>
+          <div class="diagram-render mermaid">flowchart LR
+    subgraph Users[External and Internal Users]
+        U1[Data Scientists]
+        U2[MRM Validators]
+        U3[Risk Auditors]
+        U4[CRO / Compliance]
+    end
+
+    subgraph Edge[Edge and Access Layer]
+        NGINX[NGINX Reverse Proxy]
+        KC[Keycloak OIDC]
+    end
+
+    subgraph UI[User Experience Layer]
+        P1[Next.js MRM Portal]
+        P2[Next.js DS Portal]
+        P3[Next.js Audit Portal]
+        P4[Next.js Executive Dashboard]
+    end
+
+    subgraph App[Application Layer]
+        API[Node.js / TypeScript API Gateway]
+        REG[Registry Module]
+        LIFE[Lifecycle Module]
+        EVID[Evidence Module]
+        AUD[Audit Module]
+        IAM[IAM / RBAC Module]
+        NOTIF[Notification Module]
+        LINE[Lineage Module]
+    end
+
+    subgraph AI[AI Services Zone]
+        SHAP[Explainability Service]
+        DRIFT[Drift Service]
+        JUDGE[Judge Service]
+        OLL[Ollama Local LLM]
+    end
+
+    subgraph Data[Data and Control Plane]
+        PG[(PostgreSQL)]
+        REDIS[(Redis)]
+        KAFKA[(Kafka)]
+        VAULT[(Vault)]
+    end
+
+    U1 --> NGINX
+    U2 --> NGINX
+    U3 --> NGINX
+    U4 --> NGINX
+    NGINX --> P1
+    NGINX --> P2
+    NGINX --> P3
+    NGINX --> P4
+    NGINX --> API
+    API --> KC
+    API --> REG
+    API --> LIFE
+    API --> EVID
+    API --> AUD
+    API --> IAM
+    API --> NOTIF
+    API --> LINE
+    REG --> PG
+    LIFE --> PG
+    EVID --> PG
+    AUD --> PG
+    IAM --> PG
+    LINE --> PG
+    API --> KAFKA
+    LIFE --> KAFKA
+    DRIFT --> KAFKA
+    AUD --> KAFKA
+    SHAP --> PG
+    DRIFT --> PG
+    JUDGE --> PG
+    SHAP --> OLL
+    JUDGE --> OLL
+    API --> REDIS
+    API --> VAULT</div>
+          <details class="code-block">
+            <summary>Mermaid source</summary>
+            <pre><code>flowchart LR
+    subgraph Users[External and Internal Users]
+        U1[Data Scientists]
+        U2[MRM Validators]
+        U3[Risk Auditors]
+        U4[CRO / Compliance]
+    end
+
+    subgraph Edge[Edge and Access Layer]
+        NGINX[NGINX Reverse Proxy]
+        KC[Keycloak OIDC]
+    end
+
+    subgraph UI[User Experience Layer]
+        P1[Next.js MRM Portal]
+        P2[Next.js DS Portal]
+        P3[Next.js Audit Portal]
+        P4[Next.js Executive Dashboard]
+    end
+
+    subgraph App[Application Layer]
+        API[Node.js / TypeScript API Gateway]
+        REG[Registry Module]
+        LIFE[Lifecycle Module]
+        EVID[Evidence Module]
+        AUD[Audit Module]
+        IAM[IAM / RBAC Module]
+        NOTIF[Notification Module]
+        LINE[Lineage Module]
+    end
+
+    subgraph AI[AI Services Zone]
+        SHAP[Explainability Service]
+        DRIFT[Drift Service]
+        JUDGE[Judge Service]
+        OLL[Ollama Local LLM]
+    end
+
+    subgraph Data[Data and Control Plane]
+        PG[(PostgreSQL)]
+        REDIS[(Redis)]
+        KAFKA[(Kafka)]
+        VAULT[(Vault)]
+    end
+
+    U1 --&gt; NGINX
+    U2 --&gt; NGINX
+    U3 --&gt; NGINX
+    U4 --&gt; NGINX
+    NGINX --&gt; P1
+    NGINX --&gt; P2
+    NGINX --&gt; P3
+    NGINX --&gt; P4
+    NGINX --&gt; API
+    API --&gt; KC
+    API --&gt; REG
+    API --&gt; LIFE
+    API --&gt; EVID
+    API --&gt; AUD
+    API --&gt; IAM
+    API --&gt; NOTIF
+    API --&gt; LINE
+    REG --&gt; PG
+    LIFE --&gt; PG
+    EVID --&gt; PG
+    AUD --&gt; PG
+    IAM --&gt; PG
+    LINE --&gt; PG
+    API --&gt; KAFKA
+    LIFE --&gt; KAFKA
+    DRIFT --&gt; KAFKA
+    AUD --&gt; KAFKA
+    SHAP --&gt; PG
+    DRIFT --&gt; PG
+    JUDGE --&gt; PG
+    SHAP --&gt; OLL
+    JUDGE --&gt; OLL
+    API --&gt; REDIS
+    API --&gt; VAULT</code></pre>
+          </details>
+          
+        <details class="code-block">
+          <summary>PlantUML definition</summary>
+          <pre><code>@startuml
+!define C4P https://raw.githubusercontent.com/plantuml-stdlib/C4-PlantUML/master
+!include C4P/C4_Context.puml
+!include C4P/C4_Container.puml
+
+LAYOUT_WITH_LEGEND()
+Person(ds, &quot;Data Scientist&quot;)
+Person(mrm, &quot;MRM Validator&quot;)
+Person(aud, &quot;Risk Auditor&quot;)
+System_Boundary(emrgip, &quot;EMRGIP / PROJECT MERIDIAN&quot;) {
+  Container(web, &quot;Next.js Portals&quot;, &quot;React/Next.js&quot;, &quot;MRM, DS, Audit, Executive&quot;)
+  Container(api, &quot;API Gateway&quot;, &quot;Node.js / TypeScript&quot;, &quot;Registry, lifecycle, audit, IAM&quot;)
+  ContainerDb(pg, &quot;PostgreSQL&quot;, &quot;PostgreSQL 16&quot;, &quot;Registry, lineage, audit, reports&quot;)
+  ContainerQueue(kafka, &quot;Kafka&quot;, &quot;Apache Kafka&quot;, &quot;Audit and lifecycle events&quot;)
+  Container(aisvc, &quot;AI Services&quot;, &quot;Python / FastAPI&quot;, &quot;SHAP, DiCE, drift, judge&quot;)
+  Container(vault, &quot;Vault&quot;, &quot;Vault OSS&quot;, &quot;Secrets, PKI, transit&quot;)
+}
+Rel(ds, web, &quot;Uses&quot;)
+Rel(mrm, web, &quot;Uses&quot;)
+Rel(aud, web, &quot;Uses&quot;)
+Rel(web, api, &quot;HTTPS&quot;)
+Rel(api, pg, &quot;SQL&quot;)
+Rel(api, kafka, &quot;Events&quot;)
+Rel(api, vault, &quot;Secrets&quot;)
+Rel(api, aisvc, &quot;Async jobs / requests&quot;)
+@enduml</code></pre>
+        </details>
+        
+        </div>
+        <div class="panel">
+          <h3>4. UX Improvements</h3>
+          <ul>
+            <li>Layout: Place the executive C4 context first; keep module boundaries in a collapsible appendix.</li><li>Hierarchy: Use callouts for the modules that are extracted as Python services from day one.</li><li>Callouts: Separate sync request paths from Kafka-based events so the audience can read control flow without hunting through prose.</li>
+          </ul>
+          <h3>5. Executive View vs Engineering View</h3>
+          <p><strong>Executive:</strong> One concise map showing who uses EMRGIP, where it sits in the bank, and where the trust boundaries are.</p>
+          <p><strong>Engineering:</strong> A container and module view with ports, protocols, queues, data stores, and extraction boundaries.</p>
+          <h3>6. Documentation Refactoring Recommendations</h3>
+          <ul><li>Place the executive C4 context first; keep module boundaries in a collapsible appendix.</li><li>Use callouts for the modules that are extracted as Python services from day one.</li><li>Separate sync request paths from Kafka-based events so the audience can read control flow without hunting through prose.</li></ul>
+        </div>
+      </div>
+    </article>
+    
+
+    <article class="section-card searchable" id="security">
+      <div class="section-head">
+        <div>
+          <div class="eyebrow">Major section playbook</div>
+          <h2>Security Blueprint</h2>
+          <p class="lede">Translate the STRIDE table, trust boundaries, RBAC, secrets, PKI, and encryption standards into one control atlas.</p>
+        </div>
+        <div class="priority-pill">Priority: Must-Have</div>
+      </div>
+
+      <div class="two-col">
+        <div class="panel">
+          <h3>1. Visualization Opportunities</h3>
+          <ul><li>Convert the network zone prose into a trust-boundary map with explicit data-handling rules.</li><li>Visualize the five sensitive data classes as a classification ladder with encryption and access semantics.</li><li>Show the SoD rule as an enforceable path: developer request → independent approval → audit emission.</li></ul>
+        </div>
+        <div class="panel">
+          <h3>2. Recommended Diagram Types</h3>
+          <div class="chips"><span class="chip">trust boundary diagram</span><span class="chip">STRIDE threat atlas</span><span class="chip">RBAC inheritance graph</span><span class="chip">data classification matrix</span><span class="chip">secret flow diagram</span><span class="chip">PKI chain diagram</span></div>
+        </div>
+      </div>
+
+      <div class="two-col">
+        <div class="panel">
+          <h3>3. Generated Diagram Definitions</h3>
+          <div class="diagram-render mermaid">flowchart TB
+    subgraph Z0[Zone 0 — External]
+        Browsers[Browsers / VPN Clients]
+    end
+    subgraph Z1[Zone 1 — DMZ / API Layer]
+        Proxy[NGINX]
+        Portals[Next.js Portals]
+        Gateway[API Gateway]
+    end
+    subgraph Z2[Zone 2 — Application Services]
+        Core[Core Modules]
+        Audit[Audit Module]
+        IAM[IAM / RBAC]
+    end
+    subgraph Z3[Zone 3 — AI Services]
+        Expl[Explainability]
+        Drift[Drift Service]
+        Judge[Judge Service]
+        Ollama[Ollama localhost only]
+    end
+    subgraph Z4[Zone 4 — Data Layer]
+        DB[(PostgreSQL)]
+        Kafka[(Kafka)]
+        Vault[(Vault)]
+        Redis[(Redis)]
+    end
+
+    Browsers -->|HTTPS| Proxy
+    Proxy --> Portals
+    Proxy --> Gateway
+    Gateway -->|JWT / mTLS| Core
+    Gateway --> IAM
+    Core -->|service JWT| Z3
+    Expl --> Ollama
+    Judge --> Ollama
+    Core --> DB
+    Core --> Kafka
+    Core --> Vault
+    Core --> Redis
+    Audit --> DB
+    Audit --> Kafka
+    Vault --> DB</div>
+          <details class="code-block">
+            <summary>Mermaid source</summary>
+            <pre><code>flowchart TB
+    subgraph Z0[Zone 0 — External]
+        Browsers[Browsers / VPN Clients]
+    end
+    subgraph Z1[Zone 1 — DMZ / API Layer]
+        Proxy[NGINX]
+        Portals[Next.js Portals]
+        Gateway[API Gateway]
+    end
+    subgraph Z2[Zone 2 — Application Services]
+        Core[Core Modules]
+        Audit[Audit Module]
+        IAM[IAM / RBAC]
+    end
+    subgraph Z3[Zone 3 — AI Services]
+        Expl[Explainability]
+        Drift[Drift Service]
+        Judge[Judge Service]
+        Ollama[Ollama localhost only]
+    end
+    subgraph Z4[Zone 4 — Data Layer]
+        DB[(PostgreSQL)]
+        Kafka[(Kafka)]
+        Vault[(Vault)]
+        Redis[(Redis)]
+    end
+
+    Browsers --&gt;|HTTPS| Proxy
+    Proxy --&gt; Portals
+    Proxy --&gt; Gateway
+    Gateway --&gt;|JWT / mTLS| Core
+    Gateway --&gt; IAM
+    Core --&gt;|service JWT| Z3
+    Expl --&gt; Ollama
+    Judge --&gt; Ollama
+    Core --&gt; DB
+    Core --&gt; Kafka
+    Core --&gt; Vault
+    Core --&gt; Redis
+    Audit --&gt; DB
+    Audit --&gt; Kafka
+    Vault --&gt; DB</code></pre>
+          </details>
+          
+        <details class="code-block">
+          <summary>PlantUML definition</summary>
+          <pre><code>@startuml
+        skinparam shadowing false
+        skinparam monochrome true
+        rectangle &quot;Zone 0
+External&quot; as Z0
+        rectangle &quot;Zone 1
+DMZ / API Layer&quot; as Z1
+        rectangle &quot;Zone 2
+Application Services&quot; as Z2
+        rectangle &quot;Zone 3
+AI Services&quot; as Z3
+        rectangle &quot;Zone 4
+Data Layer&quot; as Z4
+
+        Z0 -down-&gt; Z1 : HTTPS
+        Z1 -down-&gt; Z2 : JWT + mTLS
+        Z2 -down-&gt; Z3 : service JWT
+        Z2 -down-&gt; Z4 : authenticated DB connections
+        @enduml</code></pre>
+        </details>
+        
+        </div>
+        <div class="panel">
+          <h3>4. UX Improvements</h3>
+          <ul>
+            <li>Layout: Keep the STRIDE table as an appendix, but surface a component-to-threat atlas up front.</li><li>Hierarchy: Use color semantics consistently: red for high-risk attack surfaces, blue for controls, purple for immutable evidence.</li><li>Callouts: Add callouts next to Vault, Keycloak, Ollama, and audit_log because they are control-critical nodes.</li>
+          </ul>
+          <h3>5. Executive View vs Engineering View</h3>
+          <p><strong>Executive:</strong> A control summary that shows where the bank reduces blast radius and preserves audit evidence.</p>
+          <p><strong>Engineering:</strong> A precise map of zones, identities, encryption, and failure conditions.</p>
+          <h3>6. Documentation Refactoring Recommendations</h3>
+          <ul><li>Keep the STRIDE table as an appendix, but surface a component-to-threat atlas up front.</li><li>Use color semantics consistently: red for high-risk attack surfaces, blue for controls, purple for immutable evidence.</li><li>Add callouts next to Vault, Keycloak, Ollama, and audit_log because they are control-critical nodes.</li></ul>
+        </div>
+      </div>
+    </article>
+    
+
+    <article class="section-card searchable" id="data">
+      <div class="section-head">
+        <div>
+          <div class="eyebrow">Major section playbook</div>
+          <h2>Database, Audit, and Lineage Blueprint</h2>
+          <p class="lede">Transform schemas, audit immutability, and provenance graphs into a visual data governance atlas.</p>
+        </div>
+        <div class="priority-pill">Priority: Must-Have</div>
+      </div>
+
+      <div class="two-col">
+        <div class="panel">
+          <h3>1. Visualization Opportunities</h3>
+          <ul><li>Show models, versions, approvals, audit log, drift reports, explanations, and judge assessments as one interconnected ERD.</li><li>Highlight immutable tables and hash-chained records so audit integrity is visually obvious.</li><li>Use a lineage DAG to show raw data → features → training sets → model versions → deployments.</li></ul>
+        </div>
+        <div class="panel">
+          <h3>2. Recommended Diagram Types</h3>
+          <div class="chips"><span class="chip">ER diagram</span><span class="chip">lineage DAG</span><span class="chip">audit-chain visual</span><span class="chip">immutable record callouts</span><span class="chip">data lineage swimlane</span></div>
+        </div>
+      </div>
+
+      <div class="two-col">
+        <div class="panel">
+          <h3>3. Generated Diagram Definitions</h3>
+          <div class="diagram-render mermaid">erDiagram
+    USERS ||--o{ USER_ROLES : assigned
+    ROLES ||--o{ USER_ROLES : contains
+    TEAMS ||--o{ MODELS : owns
+    MODELS ||--o{ MODEL_VERSIONS : has
+    MODELS ||--o{ APPROVAL_REQUESTS : governs
+    MODEL_VERSIONS ||--o{ APPROVAL_REQUESTS : scoped_to
+    MODELS ||--o{ DRIFT_REPORTS : monitored_by
+    MODELS ||--o{ EXPLANATION_RECORDS : explains
+    MODELS ||--o{ COUNTERFACTUAL_RECORDS : explains
+    MODELS ||--o{ JUDGE_ASSESSMENTS : reviewed_by
+    USERS ||--o{ AUDIT_LOG : acts
+    MODELS {
+        uuid id PK
+        string name
+        string version
+        smallint materiality_tier
+        string status
+        uuid owning_team_id FK
+    }
+    MODEL_VERSIONS {
+        uuid id PK
+        uuid model_id FK
+        string artifact_hash
+        string framework
+        jsonb hyperparameters
+    }
+    APPROVAL_REQUESTS {
+        uuid id PK
+        uuid model_id FK
+        uuid model_version_id FK
+        string transition_type
+        uuid requested_by FK
+        uuid independent_validator_id FK
+        string status
+    }
+    AUDIT_LOG {
+        bigint id PK
+        string event_type
+        uuid entity_id
+        string log_hash
+        string prev_log_hash
+        timestamptz event_timestamp
+    }</div>
+          <details class="code-block">
+            <summary>Mermaid source</summary>
+            <pre><code>erDiagram
+    USERS ||--o{ USER_ROLES : assigned
+    ROLES ||--o{ USER_ROLES : contains
+    TEAMS ||--o{ MODELS : owns
+    MODELS ||--o{ MODEL_VERSIONS : has
+    MODELS ||--o{ APPROVAL_REQUESTS : governs
+    MODEL_VERSIONS ||--o{ APPROVAL_REQUESTS : scoped_to
+    MODELS ||--o{ DRIFT_REPORTS : monitored_by
+    MODELS ||--o{ EXPLANATION_RECORDS : explains
+    MODELS ||--o{ COUNTERFACTUAL_RECORDS : explains
+    MODELS ||--o{ JUDGE_ASSESSMENTS : reviewed_by
+    USERS ||--o{ AUDIT_LOG : acts
+    MODELS {
+        uuid id PK
+        string name
+        string version
+        smallint materiality_tier
+        string status
+        uuid owning_team_id FK
+    }
+    MODEL_VERSIONS {
+        uuid id PK
+        uuid model_id FK
+        string artifact_hash
+        string framework
+        jsonb hyperparameters
+    }
+    APPROVAL_REQUESTS {
+        uuid id PK
+        uuid model_id FK
+        uuid model_version_id FK
+        string transition_type
+        uuid requested_by FK
+        uuid independent_validator_id FK
+        string status
+    }
+    AUDIT_LOG {
+        bigint id PK
+        string event_type
+        uuid entity_id
+        string log_hash
+        string prev_log_hash
+        timestamptz event_timestamp
+    }</code></pre>
+          </details>
+          
+        <details class="code-block">
+          <summary>Graphviz definition</summary>
+          <pre><code>digraph lineage {
+  rankdir=LR;
+  node [shape=box, style=&quot;rounded&quot;];
+  dataset [label=&quot;Dataset&quot;];
+  pipeline [label=&quot;Feature Pipeline&quot;];
+  training [label=&quot;Training Set&quot;];
+  model [label=&quot;Model Version&quot;];
+  validation [label=&quot;Validation Set&quot;];
+  deployment [label=&quot;Production Deployment&quot;];
+  dataset -&gt; pipeline -&gt; training -&gt; model -&gt; validation -&gt; deployment;
+}</code></pre>
+        </details>
+        
+        </div>
+        <div class="panel">
+          <h3>4. UX Improvements</h3>
+          <ul>
+            <li>Layout: Move schema DDL to a collapsible appendix and keep the visual ERD in the main narrative.</li><li>Hierarchy: Call out the hash chain on audit_log as a first-class artifact, not a footnote.</li><li>Callouts: Group data objects by lifecycle stage: registry, workflow, evidence, monitoring, governance.</li>
+          </ul>
+          <h3>5. Executive View vs Engineering View</h3>
+          <p><strong>Executive:</strong> A governance proof that the system can answer who changed what, when, and why.</p>
+          <p><strong>Engineering:</strong> Detailed keys, constraints, timestamps, hashes, and graph edges.</p>
+          <h3>6. Documentation Refactoring Recommendations</h3>
+          <ul><li>Move schema DDL to a collapsible appendix and keep the visual ERD in the main narrative.</li><li>Call out the hash chain on audit_log as a first-class artifact, not a footnote.</li><li>Group data objects by lifecycle stage: registry, workflow, evidence, monitoring, governance.</li></ul>
+        </div>
+      </div>
+    </article>
+    
+
+    <article class="section-card searchable" id="workflow">
+      <div class="section-head">
+        <div>
+          <div class="eyebrow">Major section playbook</div>
+          <h2>Workflow and Governance Blueprint</h2>
+          <p class="lede">Convert the lifecycle narrative into sequence diagrams, approval swimlanes, and state machines.</p>
+        </div>
+        <div class="priority-pill">Priority: Must-Have</div>
+      </div>
+
+      <div class="two-col">
+        <div class="panel">
+          <h3>1. Visualization Opportunities</h3>
+          <ul><li>Make dual control visually explicit so the validator cannot be mistaken for the developer.</li><li>Show remediation as a loop, not as an afterthought.</li><li>Make promotion, monitoring, retirement, and evidence-generation paths easy to scan for regulators.</li></ul>
+        </div>
+        <div class="panel">
+          <h3>2. Recommended Diagram Types</h3>
+          <div class="chips"><span class="chip">sequence diagram</span><span class="chip">state machine</span><span class="chip">swimlane workflow</span><span class="chip">BPMN-style approval chain</span><span class="chip">remediation loop</span></div>
+        </div>
+      </div>
+
+      <div class="two-col">
+        <div class="panel">
+          <h3>3. Generated Diagram Definitions</h3>
+          <div class="diagram-render mermaid">sequenceDiagram
+    autonumber
+    participant Dev as Model Developer
+    participant Portal as Portal
+    participant API as API Gateway
+    participant Life as Lifecycle Module
+    participant Val as MRM Validator
+    participant Aud as Audit Module
+    participant Kafka as Kafka
+    participant Drift as Drift Service
+
+    Dev->>Portal: Request promotion to Validation/Production
+    Portal->>API: POST approval request
+    API->>Life: Create pending approval
+    Life->>Aud: Write immutable audit event
+    Life->>Kafka: lifecycle.promotion.requested
+    Life-->>Val: Notify independent validator
+    Val->>Portal: Review model package
+    Portal->>API: POST approve/reject
+    API->>Life: Verify validator != developer
+    Life->>Aud: Append approval event
+    Life->>Kafka: lifecycle.approved
+    Life->>Drift: Activate or refresh monitoring
+    Drift-->>Life: Drift report / alert
+    Life->>Aud: Append remediation or monitoring event</div>
+          <details class="code-block">
+            <summary>Mermaid source</summary>
+            <pre><code>sequenceDiagram
+    autonumber
+    participant Dev as Model Developer
+    participant Portal as Portal
+    participant API as API Gateway
+    participant Life as Lifecycle Module
+    participant Val as MRM Validator
+    participant Aud as Audit Module
+    participant Kafka as Kafka
+    participant Drift as Drift Service
+
+    Dev-&gt;&gt;Portal: Request promotion to Validation/Production
+    Portal-&gt;&gt;API: POST approval request
+    API-&gt;&gt;Life: Create pending approval
+    Life-&gt;&gt;Aud: Write immutable audit event
+    Life-&gt;&gt;Kafka: lifecycle.promotion.requested
+    Life--&gt;&gt;Val: Notify independent validator
+    Val-&gt;&gt;Portal: Review model package
+    Portal-&gt;&gt;API: POST approve/reject
+    API-&gt;&gt;Life: Verify validator != developer
+    Life-&gt;&gt;Aud: Append approval event
+    Life-&gt;&gt;Kafka: lifecycle.approved
+    Life-&gt;&gt;Drift: Activate or refresh monitoring
+    Drift--&gt;&gt;Life: Drift report / alert
+    Life-&gt;&gt;Aud: Append remediation or monitoring event</code></pre>
+          </details>
+          
+        </div>
+        <div class="panel">
+          <h3>4. UX Improvements</h3>
+          <ul>
+            <li>Layout: Keep the full workflow in a single diagram with tier-based callouts instead of splitting it across pages.</li><li>Hierarchy: Use the same transition labels everywhere: Development, Validation, Production, Monitoring, Remediation, Retirement.</li><li>Callouts: Add a remediation loop showing threshold breach, alert, review, and re-baselining.</li>
+          </ul>
+          <h3>5. Executive View vs Engineering View</h3>
+          <p><strong>Executive:</strong> A policy-to-action view of how a model moves through risk controls.</p>
+          <p><strong>Engineering:</strong> A state machine with transition guards, notifications, and immutable events.</p>
+          <h3>6. Documentation Refactoring Recommendations</h3>
+          <ul><li>Keep the full workflow in a single diagram with tier-based callouts instead of splitting it across pages.</li><li>Use the same transition labels everywhere: Development, Validation, Production, Monitoring, Remediation, Retirement.</li><li>Add a remediation loop showing threshold breach, alert, review, and re-baselining.</li></ul>
+        </div>
+      </div>
+    </article>
+    
+
+    <article class="section-card searchable" id="ai">
+      <div class="section-head">
+        <div>
+          <div class="eyebrow">Major section playbook</div>
+          <h2>AI Governance and Model Ops Blueprint</h2>
+          <p class="lede">Show judge-model logic, explainability, drift detection, and evidence generation as a controlled AI loop.</p>
+        </div>
+        <div class="priority-pill">Priority: Must-Have</div>
+      </div>
+
+      <div class="two-col">
+        <div class="panel">
+          <h3>1. Visualization Opportunities</h3>
+          <ul><li>Show that AI runs asynchronously and never sits on the real-time critical path.</li><li>Visualize the judge model as advisory-only, with schema validation and prompt-injection defenses.</li><li>Connect SHAP, DiCE, Evidently, and evidence packaging into one governance loop.</li></ul>
+        </div>
+        <div class="panel">
+          <h3>2. Recommended Diagram Types</h3>
+          <div class="chips"><span class="chip">AI inference pipeline</span><span class="chip">monitoring loop</span><span class="chip">counterfactual workflow</span><span class="chip">judge model rubric flow</span><span class="chip">evidence pack pipeline</span></div>
+        </div>
+      </div>
+
+      <div class="two-col">
+        <div class="panel">
+          <h3>3. Generated Diagram Definitions</h3>
+          <div class="diagram-render mermaid">flowchart LR
+    Decision[Model Decision]
+    Explain[Explainability Service]
+    Counter[Counterfactual Engine]
+    Judge[Judge Service]
+    Drift[Drift Detection]
+    Queue[Async Job Queue]
+    Evidence[Evidence Package Generator]
+    Portal[MRM Portal]
+    LLM[Ollama Local LLM]
+
+    Portal --> Queue
+    Queue --> Explain
+    Queue --> Counter
+    Queue --> Judge
+    Queue --> Drift
+
+    Explain --> Decision
+    Counter --> Decision
+    Judge --> LLM
+    Judge --> Portal
+    Drift --> Evidence
+    Explain --> Evidence
+    Counter --> Evidence
+    Judge --> Evidence
+    Evidence --> Portal</div>
+          <details class="code-block">
+            <summary>Mermaid source</summary>
+            <pre><code>flowchart LR
+    Decision[Model Decision]
+    Explain[Explainability Service]
+    Counter[Counterfactual Engine]
+    Judge[Judge Service]
+    Drift[Drift Detection]
+    Queue[Async Job Queue]
+    Evidence[Evidence Package Generator]
+    Portal[MRM Portal]
+    LLM[Ollama Local LLM]
+
+    Portal --&gt; Queue
+    Queue --&gt; Explain
+    Queue --&gt; Counter
+    Queue --&gt; Judge
+    Queue --&gt; Drift
+
+    Explain --&gt; Decision
+    Counter --&gt; Decision
+    Judge --&gt; LLM
+    Judge --&gt; Portal
+    Drift --&gt; Evidence
+    Explain --&gt; Evidence
+    Counter --&gt; Evidence
+    Judge --&gt; Evidence
+    Evidence --&gt; Portal</code></pre>
+          </details>
+          
+        </div>
+        <div class="panel">
+          <h3>4. UX Improvements</h3>
+          <ul>
+            <li>Layout: Split the AI chapter into four subviews: judge, explainability, drift, and evidence packaging.</li><li>Hierarchy: Treat CPU inference latency as a capacity constraint and show the queue explicitly.</li><li>Callouts: Keep human-in-the-loop review visible on every AI decision path.</li>
+          </ul>
+          <h3>5. Executive View vs Engineering View</h3>
+          <p><strong>Executive:</strong> An explanation of how AI adds governance value without becoming a control risk.</p>
+          <p><strong>Engineering:</strong> A service map with async job queueing, storage, and output schemas.</p>
+          <h3>6. Documentation Refactoring Recommendations</h3>
+          <ul><li>Split the AI chapter into four subviews: judge, explainability, drift, and evidence packaging.</li><li>Treat CPU inference latency as a capacity constraint and show the queue explicitly.</li><li>Keep human-in-the-loop review visible on every AI decision path.</li></ul>
+        </div>
+      </div>
+    </article>
+    
+
+    <article class="section-card searchable" id="devops">
+      <div class="section-head">
+        <div>
+          <div class="eyebrow">Major section playbook</div>
+          <h2>DevOps, Delivery, and Operations Blueprint</h2>
+          <p class="lede">Reframe CI/CD, observability, HA, DR, and readiness checks into one delivery control chain.</p>
+        </div>
+        <div class="priority-pill">Priority: Must-Have</div>
+      </div>
+
+      <div class="two-col">
+        <div class="panel">
+          <h3>1. Visualization Opportunities</h3>
+          <ul><li>Show release gates, security scanning, signing, and environment promotion as a single pipeline.</li><li>Map observability to logs, metrics, traces, and SIEM so audit evidence is discoverable.</li><li>Make HA and DR visible as topological choices, not just checklist items.</li></ul>
+        </div>
+        <div class="panel">
+          <h3>2. Recommended Diagram Types</h3>
+          <div class="chips"><span class="chip">CI/CD pipeline diagram</span><span class="chip">observability map</span><span class="chip">HA topology</span><span class="chip">DR recovery flow</span><span class="chip">release readiness checklist</span></div>
+        </div>
+      </div>
+
+      <div class="two-col">
+        <div class="panel">
+          <h3>3. Generated Diagram Definitions</h3>
+          <div class="diagram-render mermaid">flowchart TB
+    Git[git push]
+    Pre[Pre-commit: secrets scan]
+    SAST[CI Stage 1: SAST]
+    Test[CI Stage 2: unit/integration tests]
+    DAST[CI Stage 3: DAST + dependency scan]
+    Sign[Artifact signing + SBOM]
+    Deploy[Deploy to staging / prod]
+    Obs[Observability stack]
+    DR[Backup + WAL + restore tests]
+
+    Git --> Pre --> SAST --> Test --> DAST --> Sign --> Deploy
+    Deploy --> Obs
+    Deploy --> DR
+    Obs --> Prom[Prometheus]
+    Obs --> Graf[Grafana]
+    Obs --> Loki[Loki]
+    Obs --> Jaeger[Jaeger]
+    Obs --> SIEM[Wazuh SIEM]</div>
+          <details class="code-block">
+            <summary>Mermaid source</summary>
+            <pre><code>flowchart TB
+    Git[git push]
+    Pre[Pre-commit: secrets scan]
+    SAST[CI Stage 1: SAST]
+    Test[CI Stage 2: unit/integration tests]
+    DAST[CI Stage 3: DAST + dependency scan]
+    Sign[Artifact signing + SBOM]
+    Deploy[Deploy to staging / prod]
+    Obs[Observability stack]
+    DR[Backup + WAL + restore tests]
+
+    Git --&gt; Pre --&gt; SAST --&gt; Test --&gt; DAST --&gt; Sign --&gt; Deploy
+    Deploy --&gt; Obs
+    Deploy --&gt; DR
+    Obs --&gt; Prom[Prometheus]
+    Obs --&gt; Graf[Grafana]
+    Obs --&gt; Loki[Loki]
+    Obs --&gt; Jaeger[Jaeger]
+    Obs --&gt; SIEM[Wazuh SIEM]</code></pre>
+          </details>
+          
+        <details class="code-block">
+          <summary>Gantt definition</summary>
+          <pre><code>gantt
+    title EMRGIP Roadmap
+    dateFormat  YYYY-MM-DD
+    axisFormat  %b %Y
+
+    section Foundation
+    Phase 0: done, 2026-05-01, 14d
+    Phase 1: active, 2026-05-15, 21d
+
+    section AI Core
+    Phase 2: 2026-06-05, 28d
+    Phase 3: 2026-07-03, 28d
+
+    section Evidence and Compliance
+    Phase 4: 2026-07-31, 21d
+    Phase 5: 2026-08-21, 21d
+
+    section Enterprise Scale
+    Release 2.5: 2026-09-11, 30d
+    Release 3.0: 2026-10-11, 60d</code></pre>
+        </details>
+        
+        </div>
+        <div class="panel">
+          <h3>4. UX Improvements</h3>
+          <ul>
+            <li>Layout: Put the go-live checklist next to the HA/DR map so operational readiness is evaluated together.</li><li>Hierarchy: Show scaling triggers visually so thresholds are not hidden in a table.</li><li>Callouts: Keep production-readiness as a checklist appendix, but summarize the pass/fail states on the main page.</li>
+          </ul>
+          <h3>5. Executive View vs Engineering View</h3>
+          <p><strong>Executive:</strong> A control view of how the platform moves safely from development to production.</p>
+          <p><strong>Engineering:</strong> A deployment and operations view with probes, backups, retention, and failover rules.</p>
+          <h3>6. Documentation Refactoring Recommendations</h3>
+          <ul><li>Put the go-live checklist next to the HA/DR map so operational readiness is evaluated together.</li><li>Show scaling triggers visually so thresholds are not hidden in a table.</li><li>Keep production-readiness as a checklist appendix, but summarize the pass/fail states on the main page.</li></ul>
+        </div>
+      </div>
+    </article>
+    
+
+      <section class="section-card">
+        <div class="section-head">
+          <div>
+            <div class="eyebrow">Source alignment</div>
+            <h2>What this blueprint is grounded in</h2>
+            <p class="lede">The uploaded document contains the project evaluation and recommendation, business requirements, product requirements, technical design, security architecture, deployment and readiness material, roadmap, and skills-gap analysis that this page organizes visually. fileciteturn2file14turn2file10turn2file9turn2file11turn2file13turn2file1turn2file8turn2file4</p>
+          </div>
+        </div>
+        <p class="lede">The same source also captures the detailed reasons EMRGIP won the panel review, the model-governance objectives and stakeholders, the SRS functional and non-functional requirements, the modular-monolith architecture, the security zoning and RBAC model, the production readiness checklist, and the release roadmap. fileciteturn2file14turn2file10turn2file9turn2file11turn2file13turn2file7turn2file8turn2file4</p>
+      </section>
+    </main>
+    <div class="footer">EMRGIP Visual Enterprise Blueprint · Self-contained HTML deliverable · Mermaid source blocks remain readable even when renderers are unavailable.</div>
+  </div>
+
+  <script type="module">
+    import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs';
+    window.mermaid = mermaid;
+    mermaid.initialize({
+      startOnLoad: true,
+      securityLevel: 'loose',
+      theme: 'base',
+      themeVariables: {
+        background: '#ffffff',
+        primaryColor: '#eef5fb',
+        primaryTextColor: '#102033',
+        primaryBorderColor: '#bfd1e2',
+        lineColor: '#7c90a6',
+        secondaryColor: '#f8fbfe',
+        tertiaryColor: '#edf4f9',
+        fontFamily: 'Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif'
+      }
+    });
+  </script>
+
+  <script>
+    const filterInput = document.getElementById('filterInput');
+    const cards = Array.from(document.querySelectorAll('.searchable'));
+    filterInput.addEventListener('input', () => {
+      const query = filterInput.value.toLowerCase().trim();
+      cards.forEach(card => {
+        const text = card.textContent.toLowerCase();
+        card.style.display = text.includes(query) ? '' : 'none';
+      });
+    });
+
+    const toggleBtn = document.getElementById('toggleAll');
+    toggleBtn.addEventListener('click', () => {
+      const details = Array.from(document.querySelectorAll('details.code-block'));
+      const shouldOpen = details.some(d => !d.open);
+      details.forEach(d => d.open = shouldOpen);
+    });
+  </script>
+</body>
+</html>
